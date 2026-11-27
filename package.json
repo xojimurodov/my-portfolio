@@ -1,0 +1,32 @@
+{
+  "name": "diyorbek-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "copy:mediapipe": "node scripts/copy-mediapipe.mjs",
+    "predev": "npm run copy:mediapipe",
+    "dev": "vite",
+    "prebuild": "npm run copy:mediapipe",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "lucide-react": "^1.81.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  },
+  "private": true,
+  "type": "module"
+}
